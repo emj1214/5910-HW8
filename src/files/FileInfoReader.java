@@ -145,12 +145,11 @@ public class FileInfoReader {
 							break;
 						}
 						
-						courseData[0] = courseData[0].strip();
+						courseData[0] = courseData[0].strip().toUpperCase();
 						courseData[1] = courseData[1].strip();
 						courseGrades.add(new ArrayList<>(Arrays.asList(courseData)));
 						
-						// TODO: associate courses with student.
-						//@hammans help
+						student.addPastCourses(courseData[0], courseData[1]);
 						
 					}
 										
@@ -297,7 +296,7 @@ public class FileInfoReader {
 				else {
 					
 					// course ID
-					courseID = courseData[0].strip();
+					courseID = courseData[0].strip().toUpperCase();
 					
 					// course name
 					courseName = courseData[1].strip();
