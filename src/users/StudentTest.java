@@ -2,6 +2,7 @@ package users;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
+import static org.junit.jupiter.api.Assertions.assertFalse;
 
 import courses.*;
 import files.*;
@@ -28,7 +29,6 @@ class StudentTest {
 
 	//a second test student
 	Student student2;
-
 
 	@BeforeEach
 	void setUp() throws Exception {
@@ -57,15 +57,23 @@ class StudentTest {
 		this.student2.addCourseToSchedule("CIS192");
 	}
 
-	//TODO Create tests
-
 	@org.junit.jupiter.api.Test
-	void getAllCourses() {
+	void testGetAllCourses() {
 
+		//checks how many courses there are. setup() includes 3
+		assertEquals(3, this.student1.getAllCourses().size());
+
+		//checks which course was added first
+		//get(0) shows the class in place 1
+		assertEquals("CIT590", this.student1.getAllCourses().get(0).getCourseId());
+
+		//checks which course was added third
+		//get(2) shows the class in place 3
+		assertEquals("CIS192", this.student1.getAllCourses().get(2).getCourseId());
 	}
 
 	@org.junit.jupiter.api.Test
-	void addCourseToSchedule() {
+	void testAddCourseToSchedule() {
 
 		//tests adding a course that should fit
 		assertEquals("Course added successfully", this.student1
@@ -97,7 +105,7 @@ class StudentTest {
 	}
 
 	@org.junit.jupiter.api.Test
-	void dropCourse() {
+	void testDropCourse() {
 
 		//testing that student already has a class on his/her schedule
 		assertEquals(1, this.student2.getEnrolledCourses().size());
@@ -117,25 +125,50 @@ class StudentTest {
 		//testing that dropping a class reduces schedule by 1
 		assertEquals(0, this.student2.getEnrolledCourses().size());
 
-	//TODO add a test that tests whether dropping a student reduced the number of students signed up for the class
-
+		//testing that dropping a class reduces the number of students in the class by one
+		//CIS192 was added third so we use get(2)
+		assertEquals(0, this.testIntel.getCourses().get(2).
+						getEnrolledStudents().size());
 }
-	//TODO Create tests
 
 	@org.junit.jupiter.api.Test
-	void getEnrolledCourses() {
+	void testGetEnrolledCourses() {
+
+		//checks the list of enrolled courses for student1
+		//this should be 0 because this student has not had any added
+		assertEquals(0, this.student1.getEnrolledCourses().size());
+
+		//checks the list of enrolled courses for student2
+		//this should be 1 because this student was set up with one already
+		assertEquals(1, this.student2.getEnrolledCourses().size());
+
+		//this tests whether we can add a course and have it show up properly to be retrieved by
+		//getEnrolledCourses. get(0) gives us the first course of the student's enrolled classes
+		this.student1.addCourseToSchedule("CIT590");
+		assertEquals("CIT590", this.student1.getEnrolledCourses().get(0).getCourseId());
 	}
 
 	//TODO Create tests
 
 	@org.junit.jupiter.api.Test
-	void pastGrades() {
+	void testPastGrades() {
 	}
 
-	//TODO Create tests
-
 	@org.junit.jupiter.api.Test
-	void addPastCourses() {
+	void testAddPastCourses() {
+
+		//checks that student1 has not taken CIT590 yet
+		assertFalse(this.student1.getPastClasses().containsKey("CIT590"));
+
+		//calls the method addPastCourses to add CIT590 and an A for student1
+		this.student1.addPastCourses("CIT590", "A");
+
+		//tests to ensure student1 now shows they have taken CIT590
+		assertTrue(this.student1.getPastClasses().containsKey("CIT590"));
+
+		//tests to ensure student1's grade in CIT590 is an A
+		assertEquals("A", this.student1.getPastClasses().get("CIT590"));
+
 	}
 
 }
