@@ -317,11 +317,13 @@ public class Controller {
 			// read input from user
 			String response = scanner.nextLine();
 			
-			if (response.strip().equalsIgnoreCase("1")) {
-				//TODO: view given courses
+			if (response.strip().equalsIgnoreCase("1")) { // show the prof's courses
+				currentProf.viewCourses();
 			}
-			else if (response.strip().equalsIgnoreCase("2")) {
-				//TODO students in given course
+			else if (response.strip().equalsIgnoreCase("2")) { // show the students for a given course
+				System.out.println("Enter course ID: ");
+				String courseID = scanner.nextLine().strip();
+				currentProf.viewStudentList(courseID);
 			}
 			else if (response.strip().equalsIgnoreCase("Q")) {
 				System.out.println("Logging you out!\n");
@@ -364,25 +366,25 @@ public class Controller {
 			}
 				
 			else if (response.strip().equalsIgnoreCase("2")) {
-				System.out.println("Enter course ID:");
+				System.out.println("Enter course ID: ");
 				String courseId = scanner.nextLine().strip();
 				
-				System.out.println("Enter course name:");
+				System.out.println("Enter course name: ");
 				String courseName = scanner.nextLine().strip();
 
-				System.out.println("Enter professor name:");
+				System.out.println("Enter professor name: ");
 				String lecturer = scanner.nextLine().strip();
 				
-				System.out.println("Enter meeting days:");
+				System.out.println("Enter meeting days: ");
 				String days = scanner.nextLine().strip();
 
-				System.out.println("Enter start time (HH:mm):");
+				System.out.println("Enter start time (HH:mm): ");
 				String startTime = scanner.nextLine().strip();
 
-				System.out.println("Enter end time (HH:mm):");
+				System.out.println("Enter end time (HH:mm): ");
 				String endTime = scanner.nextLine().strip();
 
-				System.out.println("Enter course capacity:");
+				System.out.println("Enter course capacity: ");
 				String capacityInput = scanner.nextLine().strip();
 
 				try {
@@ -406,7 +408,7 @@ public class Controller {
 			}
 				
 			else if (response.strip().equalsIgnoreCase("3")) {
-				System.out.println("Enter course ID:");
+				System.out.println("Enter course ID: ");
 				String courseId = scanner.nextLine().strip();
 
 				if (currentAdmin.deleteCourse(courseId)) {
@@ -417,16 +419,16 @@ public class Controller {
 			}
 				
 			else if (response.strip().equalsIgnoreCase("4")) {
-				System.out.println("Enter professor name:");
+				System.out.println("Enter professor name: ");
 				String name = scanner.nextLine().strip();
 
-				System.out.println("Enter professor ID:");
+				System.out.println("Enter professor ID: ");
 				String id = scanner.nextLine().strip();
 
-				System.out.println("Enter username:");
+				System.out.println("Enter username: ");
 				String userName = scanner.nextLine().strip();
 
-				System.out.println("Enter password:");
+				System.out.println("Enter password: ");
 				String password = scanner.nextLine().strip();
 
 				Professor newProfessor = new Professor(name, id, userName, password, intel);
@@ -439,7 +441,7 @@ public class Controller {
 			}
 				
 			else if (response.strip().equalsIgnoreCase("5")) {
-				System.out.println("Enter professor ID:");
+				System.out.println("Enter professor ID: ");
 				
 				String professorId = scanner.nextLine().strip();
 				
@@ -451,16 +453,16 @@ public class Controller {
 			}
 				
 			else if (response.strip().equalsIgnoreCase("6")) {
-				System.out.println("Enter student name:");
+				System.out.println("Enter student name: ");
 				String name = scanner.nextLine().strip();
 				
-				System.out.println("Enter student ID:");
+				System.out.println("Enter student ID: ");
 				String id = scanner.nextLine().strip();
 
-				System.out.println("Enter username:");
+				System.out.println("Enter username: ");
 				String userName = scanner.nextLine().strip();
 
-				System.out.println("Enter password:");
+				System.out.println("Enter password: ");
 				String password = scanner.nextLine().strip();
 
 				Student newStudent = new Student(name, id, userName, password, intel);
@@ -473,7 +475,7 @@ public class Controller {
 			}
 				
 			else if (response.strip().equalsIgnoreCase("7")) {
-				System.out.println("Enter student ID:");
+				System.out.println("Enter student ID: ");
 				String studentId = scanner.nextLine().strip();
 
 				if (currentAdmin.deleteStudent(studentId)) {
