@@ -1,1 +1,2 @@
 CIT590; Programming Languages and Techniques; Brandon L Krakowsky; MW; 16:30; 18:00; 110
+CLASS1; Cool Class; Test Case; M; 12:00; 999
