@@ -78,7 +78,7 @@ public class Controller {
 	 * Helper function to print main menu. No inputs or outputs.
 	 */
 	private void printMainMenu() {
-		System.out.println(dash25
+		System.out.println("\n\n" + dash25
 				+ "Student Management System\n"
 				+ dash25
 				+ "1 -- Login as Student\n"
@@ -104,7 +104,7 @@ public class Controller {
 		
 		// prompt for username
 		while (waitForLogin) {
-			System.out.println("Please enter your username, or type 'q' to quit.\n");
+			System.out.println("Please enter your username, or type 'q' to quit.");
 			String username = scanner.nextLine();
 			username = username.strip();
 			
@@ -138,7 +138,7 @@ public class Controller {
 		
 		// prompt for password
 		while (waitForLogin) {
-			System.out.println("Please enter your password, or type 'q' to quit.\n");
+			System.out.println("Please enter your password, or type 'q' to quit.");
 			String password = scanner.nextLine();
 			password = password.strip();
 			
@@ -162,7 +162,7 @@ public class Controller {
 	 * Helper function to print student menu. No inputs or outputs.
 	 */
 	private void printStudentMenu(String name) {
-		System.out.println(dash25
+		System.out.println("\n\n" + dash25
 				+ "Student Menu for: " + name + "\n"
 				+ dash25
 				+ "1 -- View all Courses\n"
@@ -180,7 +180,7 @@ public class Controller {
 	 * Helper function to print student menu. No inputs or outputs.
 	 */
 	private void printProfessorMenu(String name) {
-		System.out.println(dash25
+		System.out.println("\n\n" + dash25
 				+ "Professor Menu for: " + name + "\n"
 				+ dash25
 				+ "1 -- View given courses\n"
@@ -195,7 +195,7 @@ public class Controller {
 	 * Helper function to print student menu. No inputs or outputs.
 	 */
 	private void printAdminMenu(String name) {
-		System.out.println(dash25
+		System.out.println("\n\n" + dash25
 				+ "Admin Menu for: " + name + "\n"
 				+ dash25
 				+ "1 -- View all courses\n"
@@ -318,12 +318,34 @@ public class Controller {
 			String response = scanner.nextLine();
 			
 			if (response.strip().equalsIgnoreCase("1")) { // show the prof's courses
-				currentProf.viewCourses();
+				System.out.println("\nYour courses:\n.........");
+				ArrayList<Course> courseList = currentProf.viewCourses();
+				if (courseList.size()==0) {
+					System.out.println("You do not have any courses.");
+				}
+				else {
+					for (int i=0; i<courseList.size(); i++) {
+						String courseName = courseList.get(i).getCourseName();
+						String courseID = courseList.get(i).getCourseId();
+						System.out.println(courseID + ": " + courseName);
+					}
+				}				
 			}
 			else if (response.strip().equalsIgnoreCase("2")) { // show the students for a given course
 				System.out.println("Enter course ID: ");
 				String courseID = scanner.nextLine().strip();
-				currentProf.viewStudentList(courseID);
+				
+				System.out.println("\nStudents in " + courseID + ":\n.........");
+				ArrayList<Student> studentList = currentProf.viewStudentList(courseID);
+				if (studentList.size()==0) {
+					System.out.println("There are no students in this course.");
+				}
+				else {
+					for (int i=0; i<studentList.size(); i++) {
+						String studentName = studentList.get(i).getName();
+						System.out.println(studentName);
+					}
+				}
 			}
 			else if (response.strip().equalsIgnoreCase("Q")) {
 				System.out.println("Logging you out!\n");
