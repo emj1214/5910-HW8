@@ -57,6 +57,8 @@ class StudentTest {
 		this.student2.addCourseToSchedule("CIS192");
 	}
 
+	//TODO Create tests
+
 	@org.junit.jupiter.api.Test
 	void getAllCourses() {
 
@@ -115,17 +117,22 @@ class StudentTest {
 		//testing that dropping a class reduces schedule by 1
 		assertEquals(0, this.student2.getEnrolledCourses().size());
 
-
+	//TODO add a test that tests whether dropping a student reduced the number of students signed up for the class
 
 }
+	//TODO Create tests
 
 	@org.junit.jupiter.api.Test
 	void getEnrolledCourses() {
 	}
 
+	//TODO Create tests
+
 	@org.junit.jupiter.api.Test
 	void pastGrades() {
 	}
+
+	//TODO Create tests
 
 	@org.junit.jupiter.api.Test
 	void addPastCourses() {

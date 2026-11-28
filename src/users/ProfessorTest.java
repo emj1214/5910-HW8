@@ -18,13 +18,19 @@ import org.junit.jupiter.api.Test;
 
 class ProfessorTest {
 
+	//TODO Create tests
+
 	@BeforeEach
 	void setUp() throws Exception {
 	}
 
+	//TODO Create tests
+
 	@org.junit.jupiter.api.Test
 	void viewCourses() {
 	}
+
+	//TODO Create tests
 
 	@org.junit.jupiter.api.Test
 	void viewStudentList() {
