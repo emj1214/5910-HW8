@@ -65,7 +65,7 @@ public class CourseTests {
 
 	    Student student1 = new Student("StudentName1", "001", "testStudent01", "password590", intel);
 
-	    Student duplicateStudent = new Student("StudentName1", "001", "testStudent01", "password590“, intel);
+	    Student duplicateStudent = new Student("StudentName1", "001", "testStudent01", "password590", intel);
 
 	    assertTrue(course.addStudent(student1));
 	    assertFalse(course.addStudent(student1));
