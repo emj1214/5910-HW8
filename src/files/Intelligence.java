@@ -11,16 +11,15 @@ public class Intelligence {
 	// instance vars
 	
 	// students array
-	// TODO: validate object type
 	ArrayList<Student> students;
+	
 	// profs array
-	// TODO: validate object type
 	ArrayList<Professor> profs;
+	
 	// admins array
-	// TODO: validate object type
 	ArrayList<Admin> admins;
+	
 	// courses array
-	// TODO: validate object type
 	ArrayList<Course> courses;
 	
 	

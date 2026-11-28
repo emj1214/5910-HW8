@@ -8,6 +8,16 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import files.Intelligence;
 
+/**
+ * @author Hammans Stallings
+ * @author Emma Johnson
+ * @author Yongling Wu
+ *
+ * Resources used outside course materials: I used Claude for conceptual help around determining
+ * what would be shared and what could remain in the child classes. It helped me find relevant
+ * examples from class and other sources for methods. ChatGPT helped me get GitHub set up.
+ */
+
 class UserTest {
 
 	Student testStudent;
@@ -48,7 +58,6 @@ class UserTest {
 		assertTrue(this.testAdmin.idsMatch("103"));
 	}
 
-
 	@org.junit.jupiter.api.Test
 	void testPasswordsMatch() {
 
@@ -69,4 +78,41 @@ class UserTest {
 		assertEquals("Emma Johnson (id: 102)", this.testProfessor.toString());
 		assertEquals("Yongling Wu (id: 103)", this.testAdmin.toString());
 	}
+
+	@org.junit.jupiter.api.Test
+	void testEquals() {
+
+		//creates a new Intelligence object named testIntel
+		Intelligence testIntel = new Intelligence();
+
+		//creates a Student with the same name and ID as testStudent
+		Student twin = new Student("Hammans Stallings", "101", "HStallings",
+						"456123", testIntel);
+
+		//evaluates whether the testStudent and twin are the same
+		//they should be the same because they have the smae name and ID
+		assertTrue(this.testStudent.equals(twin));
+
+		//creates a Student with the same name but a different ID as testStudent
+		Student notTwin = new Student("Hammans Stallings", "102", "HStallings",
+						"456123", testIntel);
+
+		//evaluates whether the testStudent and notTwin are the same
+		//they should not be the same because notTwin has a different ID
+		assertFalse(this.testStudent.equals(notTwin));
+
+		//evaluates whether the testStudent and testProfessor are the same person
+		//they should not be the same because they have different names and IDs
+		assertFalse(this.testStudent.equals(testProfessor));
+
+		//creates a Student with the different name but same ID as testStudent
+		Student notTwin2 = new Student("James Stallings", "101", "HStallings",
+						"456123", testIntel);
+
+		//evaluates whether the testStudent and notTwin2 are the same
+		//they should not be the same because notTwin2 has a different name
+		assertFalse(this.testStudent.equals(notTwin2));
+
+	}
+
 }
