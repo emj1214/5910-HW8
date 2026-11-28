@@ -167,7 +167,7 @@ public class Controller {
 	 * Helper function to print student menu. No inputs or outputs.
 	 */
 	private void printStudentMenu(String name) {
-		System.out.println("\n\n" + dash25
+		System.out.println("\n" + dash25
 				+ "Student Menu for: " + name + "\n"
 				+ dash25
 				+ "1 -- View all Courses\n"
@@ -175,7 +175,7 @@ public class Controller {
 				+ "3 -- View enrolled courses\n"
 				+ "4 -- Drop courses in your list\n"
 				+ "5 -- View grades\n"
-				+ "Q -- Return to previous menu"
+				+ "Q -- Return to previous menu\n"
 				+ "\n"
 				+ "Please enter your option: "
 				);
@@ -185,7 +185,7 @@ public class Controller {
 	 * Helper function to print student menu. No inputs or outputs.
 	 */
 	private void printProfessorMenu(String name) {
-		System.out.println("\n\n" + dash25
+		System.out.println("\n" + dash25
 				+ "Professor Menu for: " + name + "\n"
 				+ dash25
 				+ "1 -- View given courses\n"
@@ -200,7 +200,7 @@ public class Controller {
 	 * Helper function to print student menu. No inputs or outputs.
 	 */
 	private void printAdminMenu(String name) {
-		System.out.println("\n\n" + dash25
+		System.out.println("\n" + dash25
 				+ "Admin Menu for: " + name + "\n"
 				+ dash25
 				+ "1 -- View all courses\n"
@@ -259,7 +259,7 @@ public class Controller {
 					System.out.println("Enter a course ID (or q to exit): ");
 
 					// read input from user
-					String courseID = scanner.nextLine().strip();
+					String courseID = scanner.nextLine().strip().toUpperCase();
 
 					// if q, quit
 					if (courseID.equalsIgnoreCase("q")) {
@@ -276,11 +276,11 @@ public class Controller {
 						System.out.println(message);
 
 						// try again?
-						System.out.println("Exit course adder? (y to exit, or any key to continue) \n");
+						System.out.println("Do you want to add another course? (y to continue, or any key to exit) \n");
 
 						// read input from user
 						String yn = scanner.nextLine().strip();
-						if (yn.equalsIgnoreCase("y")) {
+						if (!yn.equalsIgnoreCase("y")) {
 							waitForCourse = false;
 						}
 					}
