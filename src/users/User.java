@@ -150,6 +150,24 @@ public abstract class User {
 	}
 
 	/**
+	 * This says if this User and one other object are the same User. The two Users are the same
+	 * when they have the same name and the same ID. This method takes the place of equals that
+	 * every class gets from Java.
+	 * @param other   the reference object with which to compare.
+	 * @return true if the name and ID are both the same.
+	 */
+	public boolean equals(Object other) {
+		//reads the object that was handed in as a User and stores it in the variable otherPerson
+		//(User) casts the "other" object to be a User
+		//other is the input object passed in
+		User otherPerson = (User) other;
+
+		//compares the two names and two IDs and gives back one true or false
+		//returns true when both the names and IDs match, return false otherwise
+		return this.name.equals(otherPerson.name) && this.id.equals(otherPerson.id);
+	}
+
+	/**
 	 * Gives a line of text including the user's name and id.
 	 *
 	 * @return the name and ID for the user (such as "Hammans Stallings (id: 141)")
