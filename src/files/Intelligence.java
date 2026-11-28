@@ -58,7 +58,6 @@ public class Intelligence {
 		return admins;
 	}
 
-	
 	/***
 	 * returns the courses array list
 	 */

@@ -22,6 +22,8 @@ public class Controller {
 	Intelligence intel;
 	FileInfoReader fileInfoReader;
 	Scanner scanner;
+	
+	// a line to make reading easier
 	private String dash25 = "-------------------------\n";
 	
 	// CONSTRUCTOR
@@ -32,7 +34,7 @@ public class Controller {
 	}
 	
 	/***
-	 * Runs the program
+	 * Runs the program. It calls each menu with a while loop so that the user is prompted for input until they explicitly quit.
 	 */
 	private void run() {
 		
@@ -92,9 +94,8 @@ public class Controller {
 	
 	/***
 	 * Loops through the give object list to find the object with the matching username and password. Makes use of generics 
-	 * @param objectList: the list of objects with usernames and passwords. Use Intelligence object to provide the list of objects
-	 * @param username: the username to find
-	 * @param password: the password to authenticate with
+	 * @param userList: the list of objects with usernames and passwords. 
+	 * 		Intended for use with Intelligence object to provide the list of objects.
 	 */
 	private <Type extends User> Type login(ArrayList<Type> userList) {
 		
@@ -108,6 +109,7 @@ public class Controller {
 			String username = scanner.nextLine();
 			username = username.strip();
 			
+			// if the input was "q", back out to main menu
 			if (username.equalsIgnoreCase("q")) {
 				System.out.println("Exiting login prompt\n");
 				return null;
@@ -142,13 +144,16 @@ public class Controller {
 			String password = scanner.nextLine();
 			password = password.strip();
 			
+			// if input was "q", back out to main menu
 			if (password.equalsIgnoreCase("q")) {
 				System.out.println("Exiting login prompt.\n");
 				return null;
 			}
+			// if it's a match, we break while loop and continue to the user return below
 			else if (user.passwordsMatch(password)) {
 				waitForLogin = false;
 			}
+			// if not a match, stay in while loop to reprompt
 			else {
 				System.out.println("Password was not a match.\n");
 			}
@@ -216,7 +221,7 @@ public class Controller {
 		// prompt login and set current student
 		Student currentStudent = login(intel.getStudents());
 		
-		// if current student returns as null, return from student program
+		// if current student returns as null, return from student program because no valid student was logged in
 		if (currentStudent==null) {return;}
 		
 		// print menu and handle input
@@ -301,7 +306,7 @@ public class Controller {
 		// prompt login and set current student
 		Professor currentProf = login(intel.getProfessors());
 		
-		// if current professor returns as null, return from professor program
+		// if current professor returns as null, return from professor program  because no valid prof was logged in
 		if (currentProf==null) {return;}
 		
 		// print menu and handle input
@@ -365,7 +370,7 @@ public class Controller {
 		// prompt login and set current admin
 		Admin currentAdmin = login(intel.getAdmins());
 		
-		// if current admin returns as null, return from admin program
+		// if current admin returns as null, return from admin program  because no valid admin was logged in
 		if (currentAdmin==null) {return;}
 		
 		// print menu and handle input
