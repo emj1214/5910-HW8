@@ -58,7 +58,7 @@ public abstract class User {
 	 * @param id       the person's id, such as "001"
 	 * @param userName the person's username typed at login, such as "testStudent01"
 	 * @param password the person's password typed at login, such as "password590"
-	 * @param intel		 the Intelligence object that keeps the lists of students, professors, admins
+	 * @param intel    the Intelligence object that keeps the lists of students, professors, admins
 	 *                 and courses
 	 */
 	public User(String name, String id, String userName, String password, Intelligence intel) {
@@ -153,7 +153,8 @@ public abstract class User {
 	 * This says if this User and one other object are the same User. The two Users are the same
 	 * when they have the same name and the same ID. This method takes the place of equals that
 	 * every class gets from Java.
-	 * @param other   the reference object with which to compare.
+	 *
+	 * @param other the reference object with which to compare.
 	 * @return true if the name and ID are both the same.
 	 */
 	public boolean equals(Object other) {

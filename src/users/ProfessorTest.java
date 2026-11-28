@@ -27,12 +27,12 @@ class ProfessorTest {
 	//TODO Create tests
 
 	@org.junit.jupiter.api.Test
-	void viewCourses() {
+	void testViewCourses() {
 	}
 
 	//TODO Create tests
 
 	@org.junit.jupiter.api.Test
-	void viewStudentList() {
+	void testViewStudentList() {
 	}
 }
