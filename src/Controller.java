@@ -215,7 +215,9 @@ public class Controller {
 				+ "Please enter your option: "
 				);
 	}
-	
+
+	//TODO add comments/javadocs
+
 	private void studentMenu() {		
 		
 		// prompt login and set current student
@@ -242,47 +244,107 @@ public class Controller {
         			System.out.println(course);
     			}
 			}
+
+			//adds courses to the student's schedule if they select option "2"
 			else if (response.strip().equalsIgnoreCase("2")) {
+
 				//TODO prompt for course ID, loop for valid input or quit
+
 				//call method to add
 				boolean waitForCourse = true;
 				
 				while (waitForCourse) {
-					
+
 					// prompt for course
 					System.out.println("Enter a course ID (or q to exit): ");
-					
+
 					// read input from user
 					String courseID = scanner.nextLine().strip();
-					
+
 					// if q, quit
 					if (courseID.equalsIgnoreCase("q")) {
+
 						System.out.println("Exiting the course adder.\n");
-						waitForCourse=false;
-					}
-					
-					// else try to add
-					currentStudent.addCourseToSchedule(courseID);
-					
-					// try again? 
-					System.out.println("Exit course adder? (y to exit, or any key to continue) \n");
-					
-					// read input from user
-					String yn = scanner.nextLine().strip();
-					if (yn.equalsIgnoreCase("y")) {
-						waitForCourse=false;
+
+						waitForCourse = false;
+
+					} else {
+
+						//keeps the text that addCourseToSchedule hands back in the variable "message"
+						//then prints it
+						String message = currentStudent.addCourseToSchedule(courseID);
+						System.out.println(message);
+
+						// try again?
+						System.out.println("Exit course adder? (y to exit, or any key to continue) \n");
+
+						// read input from user
+						String yn = scanner.nextLine().strip();
+						if (yn.equalsIgnoreCase("y")) {
+							waitForCourse = false;
+						}
 					}
 				}
-				
 			}
 			else if (response.strip().equalsIgnoreCase("3")) {
-				//TODO view enrolled courses
+
+				//TODO add comments
+
+				//keep the list that getEnrolledCourses hands back as "mine"
+				ArrayList<Course> mine = currentStudent.getEnrolledCourses();
+				System.out.println("Your classes:");
+				//prints a line with a courseID for each
+				for (int i = 0; i < mine.size(); i++) {
+					System.out.println(mine.get(i).getCourseId());
+				}
 			}
+			//
 			else if (response.strip().equalsIgnoreCase("4")) {
-				//TODO drop course from list
+
+				//TODO add comments
+
+				boolean waitingForDropCourseInput = true;
+
+				while (waitingForDropCourseInput) {
+
+					System.out.println("Type a courseID, or q:");
+
+					String courseID = scanner.nextLine().strip();
+
+					if (courseID.equalsIgnoreCase("q")) {
+						waitingForDropCourseInput = false;
+					} else {
+
+						String answer = currentStudent.dropCourse((courseID));
+
+						System.out.println(answer);
+
+						System.out.println("Done? y to end, n to continue:");
+
+						String done = scanner.nextLine().strip();
+
+						if (done.equalsIgnoreCase("y")) {
+
+							waitingForDropCourseInput = false;
+						}
+
+					}
+				}
 			}
+
 			else if (response.strip().equalsIgnoreCase("5")) {
-				//TODO view grades
+
+				//TODO add comments
+
+				ArrayList<String> lines = currentStudent.pastGrades();
+
+				System.out.println("Your past grades:");
+
+				for (int i = 0; i < lines.size(); i++) {
+
+					System.out.println(lines.get(i));
+				}
+
 			}
 			else if (response.strip().equalsIgnoreCase("Q")) {
 				System.out.println("Logging you out!\n");
