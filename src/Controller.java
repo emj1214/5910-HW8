@@ -254,7 +254,7 @@ public class Controller {
 					System.out.println("Enter a course ID (or q to exit): ");
 
 					// read input from user
-					String courseID = scanner.nextLine().strip();
+					String courseID = scanner.nextLine().strip().toUpperCase();
 
 					// if q, quit
 					if (courseID.equalsIgnoreCase("q")) {
@@ -304,7 +304,7 @@ public class Controller {
 
 					System.out.println("Type a courseID, or q:");
 
-					String courseID = scanner.nextLine().strip();
+					String courseID = scanner.nextLine().strip().toUpperCase();
 
 					if (courseID.equalsIgnoreCase("q")) {
 						waitingForDropCourseInput = false;
@@ -388,14 +388,14 @@ public class Controller {
 				else {
 					for (int i=0; i<courseList.size(); i++) {
 						String courseName = courseList.get(i).getCourseName();
-						String courseID = courseList.get(i).getCourseId();
+						String courseID = courseList.get(i).getCourseId().toUpperCase();
 						System.out.println(courseID + ": " + courseName);
 					}
 				}				
 			}
 			else if (response.strip().equalsIgnoreCase("2")) { // show the students for a given course
 				System.out.println("Enter course ID: ");
-				String courseID = scanner.nextLine().strip();
+				String courseID = scanner.nextLine().strip().toUpperCase();
 				
 				System.out.println("\nStudents in " + courseID + ":\n.........");
 				ArrayList<Student> studentList = currentProf.viewStudentList(courseID);
@@ -451,7 +451,7 @@ public class Controller {
 				
 			else if (response.strip().equalsIgnoreCase("2")) {
 				System.out.println("Enter course ID: ");
-				String courseId = scanner.nextLine().strip();
+				String courseId = scanner.nextLine().strip().toUpperCase();
 				
 				System.out.println("Enter course name: ");
 				String courseName = scanner.nextLine().strip();
@@ -459,14 +459,22 @@ public class Controller {
 				System.out.println("Enter professor name: ");
 				String lecturer = scanner.nextLine().strip();
 				
+				// TODO: confirm prof exists
+				
 				System.out.println("Enter meeting days: ");
 				String days = scanner.nextLine().strip();
+				
+				// TODO enforce day format
 
 				System.out.println("Enter start time (HH:mm): ");
 				String startTime = scanner.nextLine().strip();
+				
+				// TODO enforce format
 
 				System.out.println("Enter end time (HH:mm): ");
 				String endTime = scanner.nextLine().strip();
+				
+				// TODO enforce format
 
 				System.out.println("Enter course capacity: ");
 				String capacityInput = scanner.nextLine().strip();
@@ -477,7 +485,7 @@ public class Controller {
 					if (capacity <= 0) {
 						System.out.println("Invalid capacity.");
 					} else {
-						Course newCourse = new Course(courseId, courseName, lecturer,days, startTime, endTime, capacity);
+						Course newCourse = new Course(courseId, courseName, lecturer, days, startTime, endTime, capacity);
 
 						if (currentAdmin.addCourse(newCourse)) {
 							System.out.println("Course added successfully.");
@@ -493,7 +501,7 @@ public class Controller {
 				
 			else if (response.strip().equalsIgnoreCase("3")) {
 				System.out.println("Enter course ID: ");
-				String courseId = scanner.nextLine().strip();
+				String courseId = scanner.nextLine().strip().toUpperCase();
 
 				if (currentAdmin.deleteCourse(courseId)) {
 					System.out.println("Course deleted successfully.");
