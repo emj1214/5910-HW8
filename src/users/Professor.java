@@ -102,7 +102,7 @@ public class Professor extends User {
 
 			//asks if the courseID for class in index position i has the same value as the courseID
 			//that was handed in
-			if (all.get(i).getCourseId().equals(courseID)) {
+			if (all.get(i).getCourseId().equalsIgnoreCase(courseID)) {
 
 				//stores the matching class at place in variable wanted
 				wanted = all.get(i);
