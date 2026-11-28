@@ -152,6 +152,19 @@ class StudentTest {
 
 	@org.junit.jupiter.api.Test
 	void testPastGrades() {
+
+		//checks that student1 does not yet have any past grades
+		assertEquals(0, this.student1.getPastClasses().size());
+
+		//adds one past course and grade
+		this.student1.addPastCourses("CIT590", "A");
+
+		//checks that student1 now has a past grade
+		assertEquals(1, this.student1.getPastClasses().size());
+
+		//Checks the text of the line letter for letter for the added class
+		assertEquals("Grade of CIT590 Programming Languages and Techniques: A",
+						this.student1.pastGrades().get(0));
 	}
 
 	@org.junit.jupiter.api.Test
