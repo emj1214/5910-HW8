@@ -433,7 +433,7 @@ public class Controller {
 				// take input 
 				System.out.println("Enter course ID: ");
 				String courseID = scanner.nextLine().strip().toUpperCase();
-				
+								
 				// printing...
 				System.out.println("\nStudents in " + courseID + ":\n.........");
 				ArrayList<Student> studentList = currentProf.viewStudentList(courseID);

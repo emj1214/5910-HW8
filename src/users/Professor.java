@@ -95,7 +95,9 @@ public class Professor extends User {
 		Course wanted = null;
 
 		//asks intel for its list of all courses and saves them as an array list called "all"
-		ArrayList<Course> all = this.intel.getCourses();
+//		ArrayList<Course> all = this.intel.getCourses();
+		// replacing the above with prof specific course list to prevent profs from peeking at each others' courses
+		ArrayList<Course> all = this.viewCourses();
 
 		//creates a loop running from zero to the total number of classes at the school with index i
 		for (int i = 0; i < all.size(); i++) {
