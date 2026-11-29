@@ -314,7 +314,7 @@ public class Controller {
 
 						System.out.println(answer);
 
-						System.out.println("Done? y to end, n to continue:");
+						System.out.println("Done? y to end, or any key to continue:");
 
 						String done = scanner.nextLine().strip();
 
