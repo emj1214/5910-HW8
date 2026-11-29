@@ -327,9 +327,9 @@ public class Controller {
 					if (courseID.equalsIgnoreCase("q")) {
 						waitingForDropCourseInput = false;
 					} else {
-						// attempt to add course.
-						// if the course ID is valid, it will be added and answer states this
-						// if not, answer explains the course was not added
+						// attempt to drop course.
+						// if the course ID is valid, it will be dropped and answer states this
+						// if not, answer explains the course was not dropped
 						String answer = currentStudent.dropCourse((courseID));
 
 						System.out.println(answer);
@@ -388,7 +388,7 @@ public class Controller {
 	 * @return none
 	 */
 	private void profMenu() {
-		// prompt login and set current student
+		// prompt login and set current professor
 		Professor currentProf = login(intel.getProfessors());
 		
 		// if current professor returns as null, return from professor program  because no valid prof was logged in

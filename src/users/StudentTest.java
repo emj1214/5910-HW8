@@ -21,15 +21,27 @@ import org.junit.jupiter.api.Test;
 
 class StudentTest {
 
-	//the object that each test uses
+	/**
+	 * The Intelligence object that each test uses
+	 */
 	Intelligence testIntel;
 
-	//a first test student
+
+	/**
+	 * The first test student
+	 */
 	Student student1;
 
-	//a second test student
+	/**
+	 * The second test student
+	 */
 	Student student2;
 
+	/**
+	 * Generates the content used for testing
+	 *
+	 * @throws Exception
+	 */
 	@BeforeEach
 	void setUp() throws Exception {
 
@@ -57,6 +69,9 @@ class StudentTest {
 		this.student2.addCourseToSchedule("CIS192");
 	}
 
+	/**
+	 * Tests to ensure getAllCourses works correctly
+	 */
 	@org.junit.jupiter.api.Test
 	void testGetAllCourses() {
 
@@ -72,6 +87,9 @@ class StudentTest {
 		assertEquals("CIS192", this.student1.getAllCourses().get(2).getCourseId());
 	}
 
+	/**
+	 * Tests to ensure addCourseToSchedule works correctly
+	 */
 	@org.junit.jupiter.api.Test
 	void testAddCourseToSchedule() {
 
@@ -97,13 +115,16 @@ class StudentTest {
 		//tests adding a course that has a time conflict with an existing course
 		//in the student's schedule
 		assertEquals("The course you selected has time conflict with CIT590 Programming " +
-						"Languages and Techniques.",
+										"Languages and Techniques.",
 						this.student1.addCourseToSchedule("CIT591"));
 
 		//testing that the previous "no" checks did not add any classes to the student's schedule
 		assertEquals(1, this.student1.getEnrolledCourses().size());
 	}
 
+	/**
+	 * Tests to ensure dropCourse is working correctly
+	 */
 	@org.junit.jupiter.api.Test
 	void testDropCourse() {
 
@@ -129,8 +150,11 @@ class StudentTest {
 		//CIS192 was added third so we use get(2)
 		assertEquals(0, this.testIntel.getCourses().get(2).
 						getEnrolledStudents().size());
-}
+	}
 
+	/**
+	 * Tests to ensure getEnrolledCourses is working correctly
+	 */
 	@org.junit.jupiter.api.Test
 	void testGetEnrolledCourses() {
 
@@ -148,8 +172,9 @@ class StudentTest {
 		assertEquals("CIT590", this.student1.getEnrolledCourses().get(0).getCourseId());
 	}
 
-	//TODO Create tests
-
+	/**
+	 * Tests to ensure pastGrades is working correctly
+	 */
 	@org.junit.jupiter.api.Test
 	void testPastGrades() {
 
@@ -167,6 +192,9 @@ class StudentTest {
 						this.student1.pastGrades().get(0));
 	}
 
+	/**
+	 * Tests to ensure addPastCourses is working
+	 */
 	@org.junit.jupiter.api.Test
 	void testAddPastCourses() {
 
@@ -183,5 +211,4 @@ class StudentTest {
 		assertEquals("A", this.student1.getPastClasses().get("CIT590"));
 
 	}
-
 }

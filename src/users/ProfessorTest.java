@@ -21,18 +21,32 @@ import org.junit.jupiter.api.Test;
 
 class ProfessorTest {
 
-	//the object that each test uses
+
+	/**
+	 * The Intelligence object that each test uses
+	 */
 	Intelligence testIntel;
 
-	//a first test professor
+	/**
+	 * The first test professor
+	 */
 	Professor professor1;
 
-	//a second test professor
+
+	/**
+	 * The second test professor
+	 */
 	Professor professor2;
 
-	//a first test student
+	/**
+	 * The first test student
+	 */
 	Student student1;
 
+	/**
+	 * Generates the content used for testing
+	 * @throws Exception
+	 */
 	@BeforeEach
 	void setUp() throws Exception {
 
@@ -58,6 +72,9 @@ class ProfessorTest {
 		this.student1.addCourseToSchedule("CIT591");
 	}
 
+	/**
+	 * Tests to ensure viewCourses method works
+	 */
 	@org.junit.jupiter.api.Test
 	void testViewCourses() {
 
@@ -72,9 +89,11 @@ class ProfessorTest {
 
 		//testing to make sure professor1 has CIT590 as his first course
 		assertEquals("CIT590", this.professor1.viewCourses().get(0).getCourseId());
-
 	}
 
+	/**
+	 * Tests to ensure viewStudentList method works
+	 */
 	@org.junit.jupiter.api.Test
 	void testViewStudentList() {
 

@@ -20,7 +20,7 @@ import courses.Course;
 import files.Intelligence;
 
 /**
- * A Professor is a type of User. "extends User" makes User the parent class of Student, providing
+ * A Professor is a type of User. "extends User" makes User the parent class of Professor, providing
  * Professor with each field and method from User.
  */
 public class Professor extends User {
@@ -28,7 +28,7 @@ public class Professor extends User {
 	//instance variables
 
 	/**
-	 * A private ArrayList of type Course called "courses" the Professor has signed up for.
+	 * A private ArrayList of type Course called "courses" the Professor is teaching.
 	 */
 	private ArrayList<Course> courses;
 
@@ -40,7 +40,7 @@ public class Professor extends User {
 	 *
 	 * @param name     the String full name of the user such as "Hammans Stallings"
 	 * @param id       the String id of the user such as "141"
-	 * @param userName the String username of the user such as "testStudent01"
+	 * @param userName the String username of the user such as "testprofessor01"
 	 * @param password the String password of the user such as "password590"
 	 * @param intel    the Intelligence object that keeps the lists of students, professors, admins
 	 *                 and courses
@@ -50,7 +50,7 @@ public class Professor extends User {
 		//all variables but intel are private values in User so only code there can store them
 		//the intel variable is protected so it can be used by child classes
 		super(name, id, userName, password, intel);
-		//this makes an empty ArrayList of type Courses
+		//this makes an empty ArrayList of type Course
 		this.courses = new ArrayList<Course>();
 	}
 
@@ -87,19 +87,22 @@ public class Professor extends User {
 	/**
 	 * Gives the students of one class, found by courseID.
 	 * @param courseID the code for the class
-	 * @return the list of all students in that class, or null if no class has that courseID.
+	 * @return the list of all students in that class, or null if no class has that courseID,
+	 * or null if that is not the professor's class.
 	 */
 	public ArrayList<Student> viewStudentList(String courseID) {
 
 		//makes a variable of type course that will name the class; starts out with no classes
 		Course wanted = null;
 
-		//asks intel for its list of all courses and saves them as an array list called "all"
-//		ArrayList<Course> all = this.intel.getCourses();
-		// replacing the above with prof specific course list to prevent profs from peeking at each others' courses
+		// asks intel for its list of all courses for a professor and saves them as an array list
+		// called "all". ArrayList<Course> all = this.intel.getCourses();
+		// replacing the above with prof specific course list to prevent profs from peeking at
+		// each other's courses
 		ArrayList<Course> all = this.viewCourses();
 
-		//creates a loop running from zero to the total number of classes at the school with index i
+		// creates a loop running from zero to the total number of classes for
+		// this professor with index i
 		for (int i = 0; i < all.size(); i++) {
 
 			//asks if the courseID for class in index position i has the same value as the courseID

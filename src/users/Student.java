@@ -71,7 +71,7 @@ public class Student extends User {
 		//all variables but intel are private values in User so only code there can store them
 		//the intel variable is protected so it can be used by child classes
 		super(name, id, userName, password, intel);
-		//this makes an empty ArrayList of type Courses
+		//this makes an empty ArrayList of type Course
 		this.courses = new ArrayList<Course>();
 
 		//this creates a new Hashmap with no pairs and stores it in the variable pastClasses of the
@@ -289,7 +289,7 @@ public class Student extends User {
 		for (int i = 0; i < all.size(); i++) {
 			// asks if the course in all is the same as what was passed in as "courseID"
 			// all.get(i) gives the course at place i
-			// adding .getCourseID() gives the ID
+			// adding .getCourseId() gives the ID
 			if (all.get(i).getCourseId().equals(courseID)) {
 				//this keeps the class that was found
 				wanted = all.get(i);
