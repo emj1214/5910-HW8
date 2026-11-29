@@ -14,6 +14,8 @@ import org.junit.jupiter.api.Test;
  * @author Emma Johnson
  * @author Yongling Wu
  *
+ * Tests the professor class
+ * 
  * Resources used outside course materials: I used Claude for conceptual help around determining
  * what would be shared and what could remain in the child classes. It helped me find relevant
  * examples from class and other sources for methods. ChatGPT helped me get GitHub set up.

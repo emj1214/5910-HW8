@@ -8,6 +8,13 @@ import org.junit.jupiter.api.Test;
 import users.*;
 import courses.*;
 
+/**
+ * Tests the intelligence class
+ * 
+ * @author: Hammans Stallings
+ * @author: Emma Johnson
+ * @author: Yongling Wu
+ */
 class IntelligenceTests {
 
 	private Intelligence intel;

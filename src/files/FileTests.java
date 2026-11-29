@@ -9,7 +9,13 @@ import java.util.List;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
-
+/**
+ * Tests the FileInfoReader class
+ * 
+ * @author: Hammans Stallings
+ * @author: Emma Johnson
+ * @author: Yongling Wu
+ */
 class FileTests {
 
 	private Intelligence intel;

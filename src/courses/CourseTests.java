@@ -5,6 +5,13 @@ import org.junit.jupiter.api.Test;
 import users.Student;
 import files.Intelligence;
 
+/**
+ * Tests the courses class
+ * 
+ * @author: Hammans Stallings
+ * @author: Emma Johnson
+ * @author: Yongling Wu
+ */
 public class CourseTests {
 
 	/**

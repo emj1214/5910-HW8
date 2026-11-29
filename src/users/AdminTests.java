@@ -5,6 +5,13 @@ import org.junit.jupiter.api.Test;
 import files.Intelligence;
 import courses.Course;
 
+/**
+ * Tests the admin class
+ * 
+ * @author: Hammans Stallings
+ * @author: Emma Johnson
+ * @author: Yongling Wu
+ */
 public class AdminTests {
 
 	/**

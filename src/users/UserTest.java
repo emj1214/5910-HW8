@@ -13,6 +13,8 @@ import files.Intelligence;
  * @author Emma Johnson
  * @author Yongling Wu
  *
+ * tests the user class
+ * 
  * Resources used outside course materials: I used Claude for conceptual help around determining
  * what would be shared and what could remain in the child classes. It helped me find relevant
  * examples from class and other sources for methods. ChatGPT helped me get GitHub set up.
