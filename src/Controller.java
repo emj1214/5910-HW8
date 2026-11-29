@@ -3,6 +3,7 @@ import users.*;
 import files.FileInfoReader;
 
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.Scanner;
 import courses.Course;
 
@@ -53,6 +54,7 @@ public class Controller {
 			// read input from user
 			String response = scanner.nextLine();
 			
+			// call the selected submenu
 			if (response.strip().equalsIgnoreCase("1")) {
 				studentMenu();
 			}
@@ -62,6 +64,7 @@ public class Controller {
 			else if (response.strip().equalsIgnoreCase("3")) {
 				adminMenu();
 			}
+			// or quit
 			else if (response.strip().equalsIgnoreCase("Q")) {
 				System.out.println("Goodbye!\n");
 				waitForInput=false;
@@ -80,7 +83,7 @@ public class Controller {
 	 * Helper function to print main menu. No inputs or outputs.
 	 */
 	private void printMainMenu() {
-		System.out.println("\n\n" + dash25
+		System.out.println("\n" + dash25
 				+ "Student Management System\n"
 				+ dash25
 				+ "1 -- Login as Student\n"
@@ -216,8 +219,13 @@ public class Controller {
 				);
 	}
 
-	//TODO add comments/javadocs
-
+	
+	/***
+	 * Prompts the student to login, then prints the student menu and waits for valid user input. 
+	 * Once User selects an option, the appropriate method is called. 
+	 * @param none
+	 * @return none
+	 */
 	private void studentMenu() {		
 		
 		// prompt login and set current student
@@ -240,6 +248,8 @@ public class Controller {
 			String response = scanner.nextLine();
 			
 			if (response.strip().equalsIgnoreCase("1")) {
+				// view all courses in system
+				System.out.println("\nAll Courses:\n.........");
     			for (Course course : intel.getCourses()) {
         			System.out.println(course);
     			}
@@ -247,8 +257,6 @@ public class Controller {
 
 			//adds courses to the student's schedule if they select option "2"
 			else if (response.strip().equalsIgnoreCase("2")) {
-
-				//TODO prompt for course ID, loop for valid input or quit
 
 				//call method to add
 				boolean waitForCourse = true;
@@ -276,7 +284,7 @@ public class Controller {
 						System.out.println(message);
 
 						// try again?
-						System.out.println("Do you want to add another course? (y to continue, or any key to exit) \n");
+						System.out.println("Do you want to add another course? (y to continue, or any key to exit)");
 
 						// read input from user
 						String yn = scanner.nextLine().strip();
@@ -286,40 +294,49 @@ public class Controller {
 					}
 				}
 			}
+			// view all courses student is enrolled in
 			else if (response.strip().equalsIgnoreCase("3")) {
-
-				//TODO add comments
 
 				//keep the list that getEnrolledCourses hands back as "mine"
 				ArrayList<Course> mine = currentStudent.getEnrolledCourses();
-				System.out.println("Your classes:");
+				System.out.println("Your courses:\n.........");
 				//prints a line with a courseID for each
-				for (int i = 0; i < mine.size(); i++) {
-					System.out.println(mine.get(i).getCourseId());
+				if (mine.size()==0) {
+					System.out.println("You are not enrolled in any courses.");
+				}
+				else {
+					for (int i = 0; i < mine.size(); i++) {
+						System.out.println(mine.get(i).getCourseId());
+					}
 				}
 			}
-			//
+			// drop courses enrolled in
 			else if (response.strip().equalsIgnoreCase("4")) {
-
-				//TODO add comments
-
+				
+				// setup wait for valid input
 				boolean waitingForDropCourseInput = true;
 
 				while (waitingForDropCourseInput) {
 
+					// prompt for input
 					System.out.println("Type a courseID, or q:");
 
 					String courseID = scanner.nextLine().strip().toUpperCase();
-
+					
+					// if the user asked to quit, quit
 					if (courseID.equalsIgnoreCase("q")) {
 						waitingForDropCourseInput = false;
 					} else {
-
+						// attempt to add course.
+						// if the course ID is valid, it will be added and answer states this
+						// if not, answer explains the course was not added
 						String answer = currentStudent.dropCourse((courseID));
 
 						System.out.println(answer);
-
-						System.out.println("Done? y to end, or any key to continue:");
+						
+						
+						// ask if the user wants to continue here or go do something else
+						System.out.println("Exit course dropper? y to end, or any key to continue:");
 
 						String done = scanner.nextLine().strip();
 
@@ -331,22 +348,22 @@ public class Controller {
 					}
 				}
 			}
-
+			// view grades
 			else if (response.strip().equalsIgnoreCase("5")) {
 
-				//TODO add comments
-
+				// a list to hold past grades
 				ArrayList<String> lines = currentStudent.pastGrades();
 
 				System.out.println("Your past grades:");
-
+				
+				// print each grade
 				for (int i = 0; i < lines.size(); i++) {
-
 					System.out.println(lines.get(i));
 				}
 
 			}
 			else if (response.strip().equalsIgnoreCase("Q")) {
+				// if response was quit, logout!
 				System.out.println("Logging you out!\n");
 				currentStudent = null;
 				waitForInput=false;
@@ -355,8 +372,8 @@ public class Controller {
 				System.out.println("Sorry, that was not a valid input. Please try again.\n");
 			}
 			
-			// extra lines for formatting
-			System.out.println("\n\n");
+			// extra line for formatting
+			System.out.println("");
 			
 		}
 		
@@ -364,6 +381,12 @@ public class Controller {
 		
 	}
 	
+	/***
+	 * Prompts the professor to login, then prints the professor menu and waits for valid user input. 
+	 * Once User selects an option, the appropriate method is called. 
+	 * @param none
+	 * @return none
+	 */
 	private void profMenu() {
 		// prompt login and set current student
 		Professor currentProf = login(intel.getProfessors());
@@ -384,12 +407,18 @@ public class Controller {
 			// read input from user
 			String response = scanner.nextLine();
 			
-			if (response.strip().equalsIgnoreCase("1")) { // show the prof's courses
+			if (response.strip().equalsIgnoreCase("1")) { 
+				// show the prof's courses
 				System.out.println("\nYour courses:\n.........");
+				
+				// get courses as list
 				ArrayList<Course> courseList = currentProf.viewCourses();
+				
+				// if no courses, print friendly message
 				if (courseList.size()==0) {
 					System.out.println("You do not have any courses.");
 				}
+				// otherwise, print each course in loop
 				else {
 					for (int i=0; i<courseList.size(); i++) {
 						String courseName = courseList.get(i).getCourseName();
@@ -398,15 +427,26 @@ public class Controller {
 					}
 				}				
 			}
-			else if (response.strip().equalsIgnoreCase("2")) { // show the students for a given course
+			else if (response.strip().equalsIgnoreCase("2")) { 
+				// show the students for a given course
+				
+				// take input 
 				System.out.println("Enter course ID: ");
 				String courseID = scanner.nextLine().strip().toUpperCase();
 				
+				// printing...
 				System.out.println("\nStudents in " + courseID + ":\n.........");
 				ArrayList<Student> studentList = currentProf.viewStudentList(courseID);
-				if (studentList.size()==0) {
+				
+				// if the course doesn't exist, the student list will not be initialized and is therefore null
+				if (studentList==null) {
+					System.out.println("Hmm... it doesn't look like you teach this course. Contact an admin for help.");
+				}
+				// if no students, print friendly message
+				else if (studentList.size()==0) {
 					System.out.println("There are no students in this course.");
 				}
+				// otherwise loop through and print each student
 				else {
 					for (int i=0; i<studentList.size(); i++) {
 						String studentName = studentList.get(i).getName();
@@ -415,6 +455,7 @@ public class Controller {
 				}
 			}
 			else if (response.strip().equalsIgnoreCase("Q")) {
+				// if user asks to quit, leave this menu
 				System.out.println("Logging you out!\n");
 				currentProf = null;
 				waitForInput=false;
@@ -428,6 +469,13 @@ public class Controller {
 		return;
 	}
 	
+	
+	/***
+	 * Prompts the admin to login, then prints the admin menu and waits for valid user input. 
+	 * Once User selects an option, the appropriate method is called. 
+	 * @param none
+	 * @return none
+	 */
 	private void adminMenu() {
 		// prompt login and set current admin
 		Admin currentAdmin = login(intel.getAdmins());
@@ -448,27 +496,48 @@ public class Controller {
 			// read input from user
 			String response = scanner.nextLine();
 			
-			if (response.strip().equalsIgnoreCase("1")) {
+			if (response.strip().equalsIgnoreCase("1")) { // view all courses
 				for (Course course : currentAdmin.viewCourses()) {
 					System.out.println(course);
 				}
 			}
 				
 			else if (response.strip().equalsIgnoreCase("2")) {
-				System.out.println("Enter course ID: ");
-				String courseId = scanner.nextLine().strip().toUpperCase();
+				// create a course
 				
-				System.out.println("Enter course name: ");
-				String courseName = scanner.nextLine().strip();
+				// get course ID and name. loop for valid input
+				boolean waitForCourseDetails = true;
+				String courseId = null;
+				String courseName = null;
+				while (waitForCourseDetails) {
+					
+					// prompt for inputs
+					System.out.println("Enter course ID: ");
+					courseId = scanner.nextLine().strip().toUpperCase();
+					
+					System.out.println("Enter course name (case sensitive): ");
+					courseName = scanner.nextLine().strip();
+					
+					// confirm course ID and course name are only letters and numbers and spaces
+					if (!courseId.matches("^[a-zA-Z0-9 ]+$") || !courseName.matches("^[a-zA-Z0-9 ]+$")) {
+						System.out.println("Invlid format: both Course ID and Name must include at least one non-space character.\n");
+					}
+					else {
+						waitForCourseDetails=false;
+					}
+				}
 
-				// Professor
+				// get Professor. loop until valid input
 				String lecturer = "";
 				boolean professorExists = false;
 
 				while (!professorExists) {
+					
+					// collect professor name
 				    System.out.println("Enter professor name: ");
 				    lecturer = scanner.nextLine().strip();
 
+				    // confirm professor exists
 				    for (Professor professor : currentAdmin.viewProfessors()) {
 				        if (professor.getName().equalsIgnoreCase(lecturer)) {
 				            lecturer = professor.getName();
@@ -478,29 +547,49 @@ public class Controller {
 				    }
 
 				    if (!professorExists) {
-				        System.out.println("Professor does not exist. Please try again.");
+				        System.out.println("Professor does not exist. Please try again, or add the Professor before creating this course.");
 				    }
 				}
 				
 				// Meeting days
 				String days = "";
 				boolean validDays = false;
-
+				
+				// loop until valid days are given
 				while (!validDays) {
 				    System.out.println("Enter meeting days (M/T/W/R/F): ");
-				    days = scanner.nextLine().strip();
-
+				    days = scanner.nextLine().strip().toUpperCase();
+				    
+				    // confirm any input was given
 				    validDays = days.length() > 0;
-
+				    
+				    // check: are all letters valid days? 
 				    for (int i = 0; i < days.length(); i++) {
 				        char day = days.charAt(i);
 
+				        // if it's not a valid day or it's a duplicate
 				        if ("MTWRF".indexOf(day) == -1 || days.indexOf(day) != i) {
 				            validDays = false;
 				            break;
 				        }
 				    }
-
+				    
+				    // if all chars are valid days, sort letters in day order
+				    // loop through letters. If letter exists in input, add to output
+				    String tempDays = ""; 
+				    String mtwrf = "MTWRF";
+				    for (int i = 0; i < mtwrf.length(); i++) {
+				        char weekday = mtwrf.charAt(i);
+				        
+				        // this weekday is in our days string, add to temp string
+				        if (days.indexOf(weekday) == -1) {
+				            tempDays = tempDays + weekday;
+				        }
+				    }
+				    // take our sorted temp string and replace the existing days input
+				    days = tempDays;
+				    
+				    // if invalid, reloop and print friendly message
 				    if (!validDays) {
 				        System.out.println("Invalid meeting days. Please try again.");
 				    }
@@ -511,9 +600,11 @@ public class Controller {
 
 				// Start Time
 				while (!validStartTime) {
-				    System.out.println("Enter start time (HH:mm): ");
+					// take input
+				    System.out.println("Enter start time in 24h format (HH:mm): ");
 				    startTime = scanner.nextLine().strip();
 
+				    // validate format (length, :, that characters are valid for 24hr format
 				    if (startTime.length() == 5) {
 				        if (startTime.charAt(2) == ':' && startTime.charAt(0) >= '0' && startTime.charAt(0) <= '2' && startTime.charAt(1) >= '0' && startTime.charAt(1) <= '9' 
 				        		&& startTime.charAt(3) >= '0' && startTime.charAt(3) <= '5' && startTime.charAt(4) >= '0' && startTime.charAt(4) <= '9') {
@@ -535,9 +626,10 @@ public class Controller {
 				boolean validEndTime = false;
 
 				while (!validEndTime) {
-				    System.out.println("Enter end time (HH:mm): ");
+				    System.out.println("Enter end time in 24h format (HH:mm): ");
 				    endTime = scanner.nextLine().strip();
 
+				    // validate format (length, :, that characters are valid for 24hr format
 				    if (endTime.length() == 5) {
 				        if (endTime.charAt(2) == ':' && endTime.charAt(0) >= '0' && endTime.charAt(0) <= '2' && endTime.charAt(1) >= '0' && endTime.charAt(1) <= '9' 
 				        		&& endTime.charAt(3) >= '0' && endTime.charAt(3) <= '5' && endTime.charAt(4) >= '0' && endTime.charAt(4) <= '9') {
@@ -548,7 +640,8 @@ public class Controller {
 				            }
 				        }
 				    }
-
+				    
+				    // if start and end times are valid, put it back together for comparing and saving
 				    if (validEndTime) {
 				        String[] startParts = startTime.split(":");
 				        String[] endParts = endTime.split(":");
@@ -558,7 +651,8 @@ public class Controller {
 
 				        int endMinutes = Integer.parseInt(endParts[0]) * 60
 				                + Integer.parseInt(endParts[1]);
-
+				        
+				        // double check that start is before end
 				        if (endMinutes <= startMinutes) {
 				            validEndTime = false;
 				            System.out.println("End time must be after start time.");
@@ -570,7 +664,8 @@ public class Controller {
 				    }
 				}
 				
-
+				
+				// take input for capacity, and confirm it's a valid input
 				boolean validCapacity = false;
 
 				while (!validCapacity) {
@@ -578,16 +673,19 @@ public class Controller {
 				    String capacityInput = scanner.nextLine().strip();
 
 				try {
+					// try to cast to int. Invalid formats will fail
 					int capacity = Integer.parseInt(capacityInput);
-
+					
+					// if capacity is 0 or negative, say so
 					if (capacity <= 0) {
 						System.out.println("Invalid capacity.");
 					} else {
-						
+						// otherwise, we have all inputs! Try to create course
 						validCapacity = true;
 						
 						Course newCourse = new Course(courseId, courseName, lecturer, days, startTime, endTime, capacity);
-
+						
+						// if adding the course succeeded/failed, notify the user
 						if (currentAdmin.addCourse(newCourse)) {
 							System.out.println("Course added successfully.");
 						} else {
@@ -602,9 +700,13 @@ public class Controller {
 			}
 				
 			else if (response.strip().equalsIgnoreCase("3")) {
+				// delete a course
+				
+				// accept user input
 				System.out.println("Enter course ID: ");
 				String courseId = scanner.nextLine().strip().toUpperCase();
 
+				// if we can successfully find and delete the course, inform user
 				if (currentAdmin.deleteCourse(courseId)) {
 					System.out.println("Course deleted successfully.");
 				} else {
@@ -613,20 +715,79 @@ public class Controller {
 			}
 				
 			else if (response.strip().equalsIgnoreCase("4")) {
-				System.out.println("Enter professor name: ");
-				String name = scanner.nextLine().strip();
+				// creating a new professor
+				String name = null;
+				String id = null;
+				String userName = null;
+				String password = null;
+				
+				
+				boolean waitForProfDetails = true;
+				
+				// prompt for prof name
+				while (waitForProfDetails) {
+					System.out.println("Enter professor name (case sensitive): ");
+					name = scanner.nextLine().strip();
+					
+					// confirm letters/numbers/spaces only
+					if (name.matches("^[a-zA-Z0-9 ]+$")) {
+						waitForProfDetails = false;
+					}
+					else {
+						System.out.println("Sorry, names must be letters, numbers, and spaces only.\n");
+					}
+				}
+				
+				// prompt for prof ID
+				waitForProfDetails = true;
+				while (waitForProfDetails) {
+					System.out.println("Enter professor ID (case sensitive): ");
+					id = scanner.nextLine().strip();
+					
+					// confirm letters/numbers/spaces only
+					if (id.matches("^[a-zA-Z0-9 ]+$")) {
+						waitForProfDetails = false;
+					}
+					else {
+						System.out.println("Sorry, ids must be letters, numbers, and spaces only.\n");
+					}
+				}
+				
+				// prompt for prof username
+				waitForProfDetails = true;
+				while (waitForProfDetails) {
+					System.out.println("Enter username (case sensitive): ");
+					userName = scanner.nextLine().strip();
+					
+					// confirm letters/numbers/spaces only
+					if (userName.matches("^[a-zA-Z0-9 ]+$")) {
+						waitForProfDetails = false;
+					}
+					else {
+						System.out.println("Sorry, usernames must be letters, numbers, and spaces only.\n");
+					}
+				}
+				
+				
+				// prompt for prof password
+				waitForProfDetails = true;
+				while (waitForProfDetails) {
+					System.out.println("Enter password (Case sensitive): ");
+					password = scanner.nextLine().strip();
+					
+					// confirm a password was entered at all
+					if (password.length()>0) {
+						waitForProfDetails = false;
+					}
+					else {
+						System.out.println("Sorry, passwords are required, and they can't just be spaces.");
+					}
+				}
 
-				System.out.println("Enter professor ID: ");
-				String id = scanner.nextLine().strip();
-
-				System.out.println("Enter username: ");
-				String userName = scanner.nextLine().strip();
-
-				System.out.println("Enter password: ");
-				String password = scanner.nextLine().strip();
-
+				// create the prof object
 				Professor newProfessor = new Professor(name, id, userName, password, intel);
 				
+				// try to add, report success
 				if (currentAdmin.addProfessor(newProfessor)) {
 					System.out.println("Professor added successfully.");
 				} else {
@@ -635,10 +796,14 @@ public class Controller {
 			}
 				
 			else if (response.strip().equalsIgnoreCase("5")) {
-				System.out.println("Enter professor ID: ");
 				
+				// delete a professor
+				System.out.println("Enter professor ID (case sensitive): ");
+				
+				// take user input 
 				String professorId = scanner.nextLine().strip();
 				
+				// if we can find and delete professor, report back success
 				if (currentAdmin.deleteProfessor(professorId)) {
 					System.out.println("Professor deleted successfully.");
 				} else {
@@ -647,20 +812,77 @@ public class Controller {
 			}
 				
 			else if (response.strip().equalsIgnoreCase("6")) {
-				System.out.println("Enter student name: ");
-				String name = scanner.nextLine().strip();
+				// add a new student
+				String name = null;
+				String id = null;
+				String userName = null;
+				String password = null;
 				
-				System.out.println("Enter student ID: ");
-				String id = scanner.nextLine().strip();
-
-				System.out.println("Enter username: ");
-				String userName = scanner.nextLine().strip();
-
-				System.out.println("Enter password: ");
-				String password = scanner.nextLine().strip();
-
+				boolean waitForStudentDetails = true;
+				
+				// prompt for student name
+				while (waitForStudentDetails) {
+					System.out.println("Enter student name (case sensitive): ");
+					name = scanner.nextLine().strip();
+					
+					// confirm letters/numbers/spaces only
+					if (name.matches("^[a-zA-Z0-9 ]+$")) {
+						waitForStudentDetails = false;
+					}
+					else {
+						System.out.println("Sorry, names must be letters, numbers, and spaces only.\n");
+					}
+				}
+				
+				// prompt for student ID
+				waitForStudentDetails = true;
+				while (waitForStudentDetails) {
+					System.out.println("Enter student ID (case sensitive): ");
+					id = scanner.nextLine().strip();
+					
+					// confirm letters/numbers/spaces only
+					if (name.matches("^[a-zA-Z0-9 ]+$")) {
+						waitForStudentDetails = false;
+					}
+					else {
+						System.out.println("Sorry, IDs must be letters, numbers, and spaces only.\n");
+					}
+				}
+				
+				// prompt for student username
+				waitForStudentDetails = true;
+				while (waitForStudentDetails) {
+					System.out.println("Enter username (case sensitive): ");
+					userName = scanner.nextLine().strip();
+					
+					// confirm letters/numbers/spaces only
+					if (name.matches("^[a-zA-Z0-9 ]+$")) {
+						waitForStudentDetails = false;
+					}
+					else {
+						System.out.println("Sorry, usernames must be letters, numbers, and spaces only.\n");
+					}
+				}
+				
+				// prompt for student password
+				waitForStudentDetails = true;
+				while (waitForStudentDetails) {
+					System.out.println("Enter password (case sensitive): ");
+					password = scanner.nextLine().strip();
+					
+					// confirm a password was entered at all
+					if (password.length()>0) {
+						waitForStudentDetails = false;
+					}
+					else {
+						System.out.println("Sorry, passwords are required, and they can't just be spaces.");
+					}
+				}
+		
+				// create student!
 				Student newStudent = new Student(name, id, userName, password, intel);
 
+				// if student created, report success
 				if (currentAdmin.addStudent(newStudent)) {
 					System.out.println("Student added successfully.");
 				} else {
@@ -669,21 +891,25 @@ public class Controller {
 			}
 				
 			else if (response.strip().equalsIgnoreCase("7")) {
+				// delete student
+				// take user input
 				System.out.println("Enter student ID: ");
 				String studentId = scanner.nextLine().strip();
-
+				
+				// if we can find and delete student, report success.
 				if (currentAdmin.deleteStudent(studentId)) {
 					System.out.println("Student deleted successfully.");
 				} else {
 					System.out.println("Unable to delete student.");
 				}
 			}
-				
+			// if user enters "q" from admin menu, logout	
 			else if (response.strip().equalsIgnoreCase("Q")) {
 				System.out.println("Logging you out!\n");
 				currentAdmin = null;
 				waitForInput=false;
 			}
+			// reprompt for valid input
 			else {
 				System.out.println("Sorry, that was not a valid input. Please try again.\n");
 			}
