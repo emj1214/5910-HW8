@@ -5,7 +5,13 @@ import java.util.*;
 import users.*;
 import courses.*;
 
-
+/***
+ * @author: Hammans Stallings
+ * @author: Emma Johnson
+ * @author: Yongling Wu
+ * 
+ * Reads in the seed data files
+ */
 public class FileInfoReader {
 		
 	/***

@@ -319,7 +319,7 @@ public class Controller {
 				while (waitingForDropCourseInput) {
 
 					// prompt for input
-					System.out.println("Type a courseID, or q:");
+					System.out.println("Type a courseID, or q to quit course dropper:");
 
 					String courseID = scanner.nextLine().strip().toUpperCase();
 					
@@ -336,11 +336,11 @@ public class Controller {
 						
 						
 						// ask if the user wants to continue here or go do something else
-						System.out.println("Exit course dropper? y to end, or any key to continue:");
+						System.out.println("Drop another course? y to continue, or any key to exit:");
 
 						String done = scanner.nextLine().strip();
 
-						if (done.equalsIgnoreCase("y")) {
+						if (!done.equalsIgnoreCase("y")) {
 
 							waitingForDropCourseInput = false;
 						}

@@ -5,7 +5,13 @@ import java.util.*;
 import users.*;
 import courses.*;
 
-
+/***
+ * @author: Hammans Stallings
+ * @author: Emma Johnson
+ * @author: Yongling Wu
+ * 
+ * The main database for the Student management system
+ */
 public class Intelligence {
 	
 	// instance vars
