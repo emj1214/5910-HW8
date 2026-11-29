@@ -5,6 +5,10 @@ import users.Student;
 
 /**
  * Represents one course and its enrolled students.
+ * 
+ * @author Hammans Stallings
+ * @author Emma Johnson
+ * @author Yongling Wu
  */
 public class Course {
 

@@ -5,24 +5,30 @@ import java.util.*;
 import users.*;
 import courses.*;
 
-
+/***
+ * @author Hammans Stallings
+ * @author Emma Johnson
+ * @author Yongling Wu
+ * 
+ * The main database for the Student management system
+ */
 public class Intelligence {
-	
+
 	// instance vars
-	
+
 	// students array
 	ArrayList<Student> students;
-	
+
 	// profs array
 	ArrayList<Professor> profs;
-	
+
 	// admins array
 	ArrayList<Admin> admins;
-	
+
 	// courses array
 	ArrayList<Course> courses;
-	
-	
+
+
 	/***
 	 * Constructor: creates empty array lists for each object type
 	 */
@@ -36,21 +42,21 @@ public class Intelligence {
 		// courses array
 		courses = new ArrayList<Course>();
 	}
-	
+
 	/***
 	 * returns the students array list
 	 */
 	public ArrayList<Student> getStudents() {
 		return students;
 	}
-	
+
 	/***
 	 * returns the professors array list
 	 */
 	public ArrayList<Professor> getProfessors() {
 		return profs;
 	}
-	
+
 	/***
 	 * returns the admins array list
 	 */
@@ -64,8 +70,8 @@ public class Intelligence {
 	public ArrayList<Course> getCourses() {
 		return courses;
 	}
-	
-	
+
+
 	// ADDING OBJECTS TO INTEL
 	// DOES NOT CHECK IF OBJECT ALREADY EXISTS
 	/***
@@ -75,7 +81,7 @@ public class Intelligence {
 	public void addStudent(Student student) {
 		students.add(student);
 	}
-	
+
 	/***
 	 * adds a professor to the professors array list
 	 * @param professor: the professor object to add to the intel list
@@ -83,7 +89,7 @@ public class Intelligence {
 	public void addProfessor(Professor prof) {
 		profs.add(prof);
 	}
-	
+
 	/***
 	 * adds an admin to the admins array list
 	 * @param admin: the admin object to add to the intel list
@@ -92,7 +98,7 @@ public class Intelligence {
 		admins.add(admin);
 	}
 
-	
+
 	/***
 	 * adds a course to the courses array list
 	 * @param course: the course object to add to the intel list
@@ -100,8 +106,8 @@ public class Intelligence {
 	public void addCourse(Course course) {
 		courses.add(course);
 	}
-	
-	
+
+
 	// REMOVING OBJECTS FROM INTEL
 	// DOES NOT CHECK IF OBJECT ALREADY EXISTS
 	/***
@@ -111,7 +117,7 @@ public class Intelligence {
 	public void removeStudent(Student student) {
 		students.remove(student);
 	}
-	
+
 	/***
 	 * removes a professor from the professors array list
 	 * @param professor: the professor object to remove from the intel list
@@ -119,7 +125,7 @@ public class Intelligence {
 	public void removeProfessor(Professor prof) {
 		profs.remove(prof);
 	}
-	
+
 	/***
 	 * removes an admin from the admins array list
 	 * @param admin: the admin object to remove from the intel list
@@ -128,7 +134,7 @@ public class Intelligence {
 		admins.remove(admin);
 	}
 
-	
+
 	/***
 	 * removes a course from the courses array list
 	 * @param course: the course object to remove from the intel list
@@ -136,8 +142,8 @@ public class Intelligence {
 	public void removeCourse(Course course) {
 		courses.remove(course);
 	}
-	
-	
+
+
 	// CHECK IF OBJECT EXISTS
 	/***
 	 * checks if a student is in the students array list
@@ -147,7 +153,7 @@ public class Intelligence {
 	public boolean containsStudent(Student student) {
 		return students.contains(student);
 	}
-	
+
 	/***
 	 * checks if a professor is in the professors array list
 	 * @param professor: the professor object to remove from the intel list
@@ -156,7 +162,7 @@ public class Intelligence {
 	public boolean containsProfessor(Professor prof) {
 		return profs.contains(prof);
 	}
-	
+
 	/***
 	 * checks if an admin is in the admins array list
 	 * @param admin: the admin object to remove from the intel list
@@ -166,14 +172,24 @@ public class Intelligence {
 		return admins.contains(admin);
 	}
 
-	
+
 	/***
 	 * checks if a course is in the courses array list
 	 * @param course: the course object to remove from the intel list
 	 * @return true if course is already in intel
 	 */
 	public boolean containsCourse(Course course) {
-		return courses.contains(course);
+		if (course == null) {
+			return false;
+		}
+
+		for (Course existingCourse : courses) {
+			if (existingCourse.getCourseId().equalsIgnoreCase(course.getCourseId())) {
+				return true;
+			}
+		}
+
+		return false;
 	}
 
 

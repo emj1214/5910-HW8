@@ -76,6 +76,7 @@ public abstract class User {
 
 	/**
 	 * Public method that hands back the person's name
+	 *
 	 * @return the person's name
 	 */
 	public String getName() {
@@ -85,6 +86,7 @@ public abstract class User {
 
 	/**
 	 * Public method that hands back the person's id
+	 *
 	 * @return the person's id
 	 */
 	public String getID() {
@@ -94,6 +96,7 @@ public abstract class User {
 
 	/**
 	 * Public method that gets the person's username as a String
+	 *
 	 * @return the person's username
 	 */
 	public String getUserName() {
@@ -107,6 +110,7 @@ public abstract class User {
 	 * Public abstract method that gives the kind of user in one word.
 	 * This is abstract so there is no body for this method here.
 	 * Each subclass must write the method.
+	 *
 	 * @return the userType in lower-case such as "student", "admin", or "professor"
 	 */
 	public abstract String userType();
@@ -114,6 +118,7 @@ public abstract class User {
 	/**
 	 * Public method that says if this User has the given ID by answering with true or false (boolean).
 	 * This is a case-sensitive match.
+	 *
 	 * @param typedId the String value typed in by the user representing their id
 	 * @return boolean of whether the handed-in id (typedId) is the same as the id of the user the
 	 * method is called on
@@ -126,6 +131,7 @@ public abstract class User {
 
 	/**
 	 * Evaluates whether the typed text is the same as the password that is kept.
+	 *
 	 * @param typedPassword the handed-in password from the person
 	 * @return a boolean indicating whether the passwords match or not
 	 */
@@ -147,6 +153,7 @@ public abstract class User {
 	 * This says if this User and one other object are the same User. The two Users are the same
 	 * when they have the same name and the same ID. This method takes the place of equals that
 	 * every class gets from Java.
+	 *
 	 * @param other the reference object with which to compare.
 	 * @return true if the name and ID are both the same.
 	 */

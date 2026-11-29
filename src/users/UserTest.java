@@ -20,18 +20,33 @@ import files.Intelligence;
 
 class UserTest {
 
+	/**
+	 * A Student class variable named testStudent
+	 */
 	Student testStudent;
 
+	/**
+	 * A Professor class variable named testProfessor
+	 */
 	Professor testProfessor;
 
+	/**
+	 * An Admin class variable named testAdmin
+	 */
 	Admin testAdmin;
 
+	/**
+	 * Creates test student, professor, and admin to enable other tests
+	 *
+	 * @throws Exception
+	 */
 	@BeforeEach
 	void setUp() throws Exception {
 
 		//creates a new Intelligence object named testIntel
 		Intelligence testIntel = new Intelligence();
 
+		//setup variables and their content
 		testStudent = new Student("Hammans Stallings", "101", "HStallings",
 						"456123", testIntel);
 		testProfessor = new Professor("Emma Johnson", "102", "EJohnson",
@@ -40,37 +55,57 @@ class UserTest {
 						"OPQLMN", testIntel);
 	}
 
+	/**
+	 * Tests to ensure the userType method works correctly
+	 */
 	@org.junit.jupiter.api.Test
 	void testUserType() {
 
+		//tests to ensure testStudent, testProfessor, and testAdmin are
+		//associated with correct userTypes
 		assertEquals("student", testStudent.userType());
 		assertEquals("professor", testProfessor.userType());
 		assertEquals("admin", testAdmin.userType());
 
 	}
 
+	/**
+	 * Tests to ensure idsMatch is working correctly based on expected inputs
+	 */
 	@org.junit.jupiter.api.Test
 	void testIDsMatch() {
 
+		//tests to evaluate input type and functionality across user types
 		assertTrue(this.testStudent.idsMatch("101"));
 		assertFalse(this.testStudent.idsMatch("one hundred and one"));
 		assertTrue(this.testProfessor.idsMatch("102"));
 		assertTrue(this.testAdmin.idsMatch("103"));
 	}
 
+	/**
+	 * Tests to ensure passwordsMatch is working correctly based on expected inputs
+	 */
 	@org.junit.jupiter.api.Test
 	void testPasswordsMatch() {
 
+		//tests to ensure passwordsMatch functionality working for numeric String input
 		assertTrue(this.testStudent.passwordsMatch("456123"));
 
+		//tests to ensure passwordsMatch functionality does not work for text numeric String input
 		assertFalse(this.testStudent.passwordsMatch("four five six " +
 						"one two three"));
 
+		//tests to ensure passwordsMatch functionality working for alphabetic String input
+		//also tests to ensure functionality extends to work for Professors
 		assertTrue(this.testProfessor.passwordsMatch("DEFABC"));
 
+		//tests to ensure functionality extends to work for Admins
 		assertTrue(this.testAdmin.passwordsMatch("OPQLMN"));
 	}
 
+	/**
+	 * Test to ensure equals functionality properly evaluates both name and ID to confirm matches
+	 */
 	@org.junit.jupiter.api.Test
 	void testEquals() {
 
@@ -82,7 +117,7 @@ class UserTest {
 						"456123", testIntel);
 
 		//evaluates whether the testStudent and twin are the same
-		//they should be the same because they have the smae name and ID
+		//they should be the same because they have the same name and ID
 		assertTrue(this.testStudent.equals(twin));
 
 		//creates a Student with the same name but a different ID as testStudent
@@ -106,5 +141,4 @@ class UserTest {
 		assertFalse(this.testStudent.equals(notTwin2));
 
 	}
-
 }

@@ -4,6 +4,13 @@ import java.util.ArrayList;
 import courses.Course;
 import files.Intelligence;
 
+/***
+ * @author Hammans Stallings
+ * @author Emma Johnson
+ * @author Yongling Wu
+ * 
+ * The Admin object, an extension of User
+ */
 public class Admin extends User {
 	
     /**
