@@ -1,9 +1,9 @@
 package users;
 
 /**
- * @author: Hammans Stallings
- * @author: Emma Johnson
- * @author: Yongling Wu
+ * @author Hammans Stallings
+ * @author Emma Johnson
+ * @author Yongling Wu
  *
  * Resources used outside course materials: I used Claude for conceptual help around determining
  * what would be shared and what could remain in the child classes. It helped me find relevant

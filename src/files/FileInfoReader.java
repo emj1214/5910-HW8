@@ -43,15 +43,7 @@ public class FileInfoReader {
 			System.out.println("Sorry, " + filePath + " is not a valid file path.\n");
 			//prints additional error message and info about which line
 			e.printStackTrace();
-			
-		} catch (IOException e) { // I/O error
-			
-			// customized friendly message
-			System.out.println("Sorry, there was an I/O error.\n");
-	        //prints the error message and info about which line
-	        e.printStackTrace();
-	        
-	    } 
+		}
 		
 		return bufferedReader;
 		
@@ -64,6 +56,10 @@ public class FileInfoReader {
 	 * @return nothing
 	 */
 	private void closeFile(BufferedReader bufferedReader) {
+		if (bufferedReader == null) {
+		    return;
+		}
+		
 		try {
 			bufferedReader.close();
 		} catch (IOException e) {
