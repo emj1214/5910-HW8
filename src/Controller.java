@@ -309,7 +309,7 @@ public class Controller {
 
 					System.out.println("Type a courseID, or q:");
 
-					String courseID = scanner.nextLine().strip();
+					String courseID = scanner.nextLine().strip().toUpperCase();
 
 					if (courseID.equalsIgnoreCase("q")) {
 						waitingForDropCourseInput = false;
@@ -319,7 +319,7 @@ public class Controller {
 
 						System.out.println(answer);
 
-						System.out.println("Done? y to end, n to continue:");
+						System.out.println("Done? y to end, or any key to continue:");
 
 						String done = scanner.nextLine().strip();
 
@@ -393,14 +393,14 @@ public class Controller {
 				else {
 					for (int i=0; i<courseList.size(); i++) {
 						String courseName = courseList.get(i).getCourseName();
-						String courseID = courseList.get(i).getCourseId();
+						String courseID = courseList.get(i).getCourseId().toUpperCase();
 						System.out.println(courseID + ": " + courseName);
 					}
 				}				
 			}
 			else if (response.strip().equalsIgnoreCase("2")) { // show the students for a given course
 				System.out.println("Enter course ID: ");
-				String courseID = scanner.nextLine().strip();
+				String courseID = scanner.nextLine().strip().toUpperCase();
 				
 				System.out.println("\nStudents in " + courseID + ":\n.........");
 				ArrayList<Student> studentList = currentProf.viewStudentList(courseID);
@@ -456,25 +456,126 @@ public class Controller {
 				
 			else if (response.strip().equalsIgnoreCase("2")) {
 				System.out.println("Enter course ID: ");
-				String courseId = scanner.nextLine().strip();
+				String courseId = scanner.nextLine().strip().toUpperCase();
 				
 				System.out.println("Enter course name: ");
 				String courseName = scanner.nextLine().strip();
 
-				System.out.println("Enter professor name: ");
-				String lecturer = scanner.nextLine().strip();
+				// Professor
+				String lecturer = "";
+				boolean professorExists = false;
+
+				while (!professorExists) {
+				    System.out.println("Enter professor name: ");
+				    lecturer = scanner.nextLine().strip();
+
+				    for (Professor professor : currentAdmin.viewProfessors()) {
+				        if (professor.getName().equalsIgnoreCase(lecturer)) {
+				            lecturer = professor.getName();
+				            professorExists = true;
+				            break;
+				        }
+				    }
+
+				    if (!professorExists) {
+				        System.out.println("Professor does not exist. Please try again.");
+				    }
+				}
 				
-				System.out.println("Enter meeting days: ");
-				String days = scanner.nextLine().strip();
+				// Meeting days
+				String days = "";
+				boolean validDays = false;
 
-				System.out.println("Enter start time (HH:mm): ");
-				String startTime = scanner.nextLine().strip();
+				while (!validDays) {
+				    System.out.println("Enter meeting days (M/T/W/R/F): ");
+				    days = scanner.nextLine().strip();
 
-				System.out.println("Enter end time (HH:mm): ");
-				String endTime = scanner.nextLine().strip();
+				    validDays = days.length() > 0;
 
-				System.out.println("Enter course capacity: ");
-				String capacityInput = scanner.nextLine().strip();
+				    for (int i = 0; i < days.length(); i++) {
+				        char day = days.charAt(i);
+
+				        if ("MTWRF".indexOf(day) == -1 || days.indexOf(day) != i) {
+				            validDays = false;
+				            break;
+				        }
+				    }
+
+				    if (!validDays) {
+				        System.out.println("Invalid meeting days. Please try again.");
+				    }
+				}
+
+				String startTime = "";
+				boolean validStartTime = false;
+
+				// Start Time
+				while (!validStartTime) {
+				    System.out.println("Enter start time (HH:mm): ");
+				    startTime = scanner.nextLine().strip();
+
+				    if (startTime.length() == 5) {
+				        if (startTime.charAt(2) == ':' && startTime.charAt(0) >= '0' && startTime.charAt(0) <= '2' && startTime.charAt(1) >= '0' && startTime.charAt(1) <= '9' 
+				        		&& startTime.charAt(3) >= '0' && startTime.charAt(3) <= '5' && startTime.charAt(4) >= '0' && startTime.charAt(4) <= '9') {
+
+				            if (startTime.charAt(0) != '2'
+				                    || startTime.charAt(1) <= '3') {
+				                validStartTime = true;
+				            }
+				        }
+				    }
+
+				    if (!validStartTime) {
+				        System.out.println("Invalid start time. Please try again.");
+				    }
+				}
+
+				// End Time
+				String endTime = "";
+				boolean validEndTime = false;
+
+				while (!validEndTime) {
+				    System.out.println("Enter end time (HH:mm): ");
+				    endTime = scanner.nextLine().strip();
+
+				    if (endTime.length() == 5) {
+				        if (endTime.charAt(2) == ':' && endTime.charAt(0) >= '0' && endTime.charAt(0) <= '2' && endTime.charAt(1) >= '0' && endTime.charAt(1) <= '9' 
+				        		&& endTime.charAt(3) >= '0' && endTime.charAt(3) <= '5' && endTime.charAt(4) >= '0' && endTime.charAt(4) <= '9') {
+
+				            if (endTime.charAt(0) != '2'
+				                    || endTime.charAt(1) <= '3') {
+				                validEndTime = true;
+				            }
+				        }
+				    }
+
+				    if (validEndTime) {
+				        String[] startParts = startTime.split(":");
+				        String[] endParts = endTime.split(":");
+
+				        int startMinutes = Integer.parseInt(startParts[0]) * 60
+				                + Integer.parseInt(startParts[1]);
+
+				        int endMinutes = Integer.parseInt(endParts[0]) * 60
+				                + Integer.parseInt(endParts[1]);
+
+				        if (endMinutes <= startMinutes) {
+				            validEndTime = false;
+				            System.out.println("End time must be after start time.");
+				        }
+				    }
+
+				    if (!validEndTime) {
+				        System.out.println("Invalid end time. Please try again.");
+				    }
+				}
+				
+
+				boolean validCapacity = false;
+
+				while (!validCapacity) {
+				    System.out.println("Enter course capacity: ");
+				    String capacityInput = scanner.nextLine().strip();
 
 				try {
 					int capacity = Integer.parseInt(capacityInput);
@@ -482,7 +583,10 @@ public class Controller {
 					if (capacity <= 0) {
 						System.out.println("Invalid capacity.");
 					} else {
-						Course newCourse = new Course(courseId, courseName, lecturer,days, startTime, endTime, capacity);
+						
+						validCapacity = true;
+						
+						Course newCourse = new Course(courseId, courseName, lecturer, days, startTime, endTime, capacity);
 
 						if (currentAdmin.addCourse(newCourse)) {
 							System.out.println("Course added successfully.");
@@ -494,11 +598,12 @@ public class Controller {
 				} catch (NumberFormatException e) {
 					System.out.println("Invalid capacity.");
 				}
+				}
 			}
 				
 			else if (response.strip().equalsIgnoreCase("3")) {
 				System.out.println("Enter course ID: ");
-				String courseId = scanner.nextLine().strip();
+				String courseId = scanner.nextLine().strip().toUpperCase();
 
 				if (currentAdmin.deleteCourse(courseId)) {
 					System.out.println("Course deleted successfully.");

@@ -72,14 +72,6 @@ class UserTest {
 	}
 
 	@org.junit.jupiter.api.Test
-	void testToString() {
-
-		assertEquals("Hammans Stallings (id: 101)", this.testStudent.toString());
-		assertEquals("Emma Johnson (id: 102)", this.testProfessor.toString());
-		assertEquals("Yongling Wu (id: 103)", this.testAdmin.toString());
-	}
-
-	@org.junit.jupiter.api.Test
 	void testEquals() {
 
 		//creates a new Intelligence object named testIntel

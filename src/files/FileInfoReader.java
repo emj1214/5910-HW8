@@ -148,9 +148,10 @@ public class FileInfoReader {
 						courseData[0] = courseData[0].strip();
 						courseData[1] = courseData[1].strip();
 						courseGrades.add(new ArrayList<>(Arrays.asList(courseData)));
-						
-						// TODO: associate courses with student.
-						//@hammans help
+
+						//associates past courses with student
+						student.addPastCourses(courseData[0], courseData[1]);
+
 						
 					}
 										
