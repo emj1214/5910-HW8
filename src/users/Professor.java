@@ -132,15 +132,4 @@ public class Professor extends User {
 		return "professor";
 	}
 
-
-	/**
-	 * Gives a line of text including the user's name and id and their courses.
-	 *
-	 * @return the name and ID for the user (such as "Hammans Stallings (id: 141)")
-	 */
-	@Override
-	public String toString() {
-		//returns the name and id and classes of the Professor object the method is called about
-		return super.toString() + ", classes: " + this.courses;
-	}
 }
